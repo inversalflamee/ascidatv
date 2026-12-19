@@ -1,0 +1,13 @@
+.wrangler
+.env
+node_modules
+package-lock.json
+**/.well-known/appspecific/com.chrome.devtools.json
+**/target/
+
+api/
+player/
+deploy/
+DEPLOY.md
+setup.sh
+docker-compose.yml
