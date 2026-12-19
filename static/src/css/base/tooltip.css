@@ -1,0 +1,140 @@
+:where([data-tooltip]) {
+    position: relative;
+}
+
+[data-tooltip=""]::before,
+[data-tooltip=""]::after {
+    display: none !important;
+}
+
+[data-tooltip]::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px) scale(0.95);
+    background: rgba(16, 16, 20, 0.34);
+    -webkit-backdrop-filter: var(--tooltip-glass-filter, blur(18px) saturate(1.8));
+    backdrop-filter: var(--tooltip-glass-filter, blur(18px) saturate(1.8));
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    padding: 6px 12px;
+    border-radius: var(--border-radius-pill, 100px);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s var(--ease-apple), transform 0.22s var(--ease-apple), visibility 0.22s;
+    border: none;
+    z-index: 2500;
+}
+
+[data-tooltip]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+[data-tooltip]::after {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    width: 12px;
+    height: 6px;
+    background: rgba(16, 16, 20, 0.34);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    backdrop-filter: blur(18px) saturate(1.8);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border: none;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s var(--ease-apple), transform 0.22s var(--ease-apple), visibility 0.22s;
+    z-index: 2499;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.glass-surface--on-light[data-tooltip]::before,
+.glass-surface--on-light [data-tooltip]::before {
+    background: rgba(255, 255, 255, 0.48);
+    color: #0a0a0c;
+}
+
+.glass-surface--on-light[data-tooltip]::after,
+.glass-surface--on-light [data-tooltip]::after {
+    background: rgba(255, 255, 255, 0.48);
+}
+
+.nav-island-container [data-tooltip]::before {
+    bottom: auto;
+    top: calc(100% + 12px);
+    transform: translateX(-50%) translateY(-5px) scale(0.94);
+}
+
+.nav-island-container [data-tooltip]::after {
+    bottom: auto;
+    top: calc(100% + 6px);
+    transform: translateX(-50%) translateY(-5px);
+    clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+
+.nav-island-container [data-tooltip]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.nav-island-container [data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+body.nav-bottom .nav-island-container [data-tooltip]::before {
+    top: auto;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%) translateY(5px) scale(0.94);
+}
+
+body.nav-bottom .nav-island-container [data-tooltip]::after {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%) translateY(5px);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+body.nav-bottom .nav-island-container [data-tooltip]:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+body.nav-bottom .nav-island-container [data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (hover: none),
+(pointer: coarse),
+(max-width: 1024px) {
+
+    [data-tooltip]::before,
+    [data-tooltip]::after,
+    [data-tooltip]:hover::before,
+    [data-tooltip]:hover::after {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}

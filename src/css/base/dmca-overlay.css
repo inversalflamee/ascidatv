@@ -1,0 +1,44 @@
+.dmca-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 10000;
+    text-align: center;
+}
+
+.dmca-notice-label {
+    margin-bottom: 8px;
+    color: var(--secondary-text-color);
+    font-size: 0.85rem;
+}
+
+.dmca-notice-title {
+    margin: 0 0 16px;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.dmca-notice-description {
+    max-width: 300px;
+    margin: 0 0 32px;
+    color: var(--secondary-text-color);
+    line-height: 1.5;
+}
+
+.dmca-notice-button {
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 100px !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    display: inline-block;
+}

@@ -1,0 +1,20 @@
+{
+  "easter_eggs": {
+    "audios": {
+      "spongebob": "spongebob",
+      "hazbin": "boo",
+      "kpop": "boo",
+      "hi": "hello_there",
+      "hello": "hello_there",
+      "fart": "fart",
+      "enrique": "enrique",
+      "oof": "oof",
+      "pluh": "pluh",
+      "pacman": "pacman"
+    },
+    "images": {
+      "spongebob": "spongebob",
+      "pacman": "pacman"
+    }
+  }
+}

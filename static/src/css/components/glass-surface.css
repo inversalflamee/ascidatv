@@ -1,0 +1,138 @@
+.glass-surface {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.26s ease-out, color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+    box-shadow: none !important;
+}
+
+.glass-surface__filter {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: -1;
+    box-shadow: none !important;
+}
+
+.glass-surface__content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    position: relative;
+    z-index: 1;
+    box-shadow: none !important;
+}
+
+.glass-surface--svg {
+    background: rgba(16, 16, 20, var(--glass-frost, 0.18)) !important;
+    border: none !important;
+    box-shadow: inset 0 1px 0 var(--glass-border-highlight, rgba(255, 255, 255, 0.14)), inset 0 0 0 1px var(--glass-border-hairline, rgba(255, 255, 255, 0.08)), var(--glass-depth-shadow, 0 12px 32px rgba(0, 0, 0, 0.32));
+    backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1.4)) !important;
+    -webkit-backdrop-filter: var(--filter-id, url(#glass-filter)) saturate(var(--glass-saturation, 1.4)) !important;
+}
+
+.glass-surface .fa-solid,
+.glass-surface .fas {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.glass-surface--fallback .fa-solid,
+.glass-surface--fallback .fas {
+    padding-right: 5px;
+}
+
+.glass-surface--fallback {
+    background: rgba(18, 18, 22, max(var(--glass-frost, 0.42), 0.42)) !important;
+    border: none !important;
+    box-shadow: inset 0 1px 0 var(--glass-border-highlight, rgba(255, 255, 255, 0.14)), inset 0 0 0 1px var(--glass-border-hairline, rgba(255, 255, 255, 0.08)), var(--glass-depth-shadow, 0 12px 32px rgba(0, 0, 0, 0.32));
+    backdrop-filter: blur(16px) saturate(1.7) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.7) !important;
+}
+
+.glass-surface.glass-surface--on-light {
+    --primary-text-color: #0a0a0c;
+    --secondary-text-color: rgba(10, 10, 12, 0.72);
+    --muted-text-color: rgba(10, 10, 12, 0.56);
+    --interactive-hover-bg: rgba(0, 0, 0, 0.08);
+    --border-color-subtle: rgba(0, 0, 0, 0.12);
+    color: #0a0a0c !important;
+}
+
+.glass-surface.glass-surface--on-light.glass-surface--svg {
+    background: rgba(255, 255, 255, max(var(--glass-frost, 0.28), 0.28)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.glass-surface.glass-surface--on-light.glass-surface--fallback {
+    background: rgba(255, 255, 255, max(var(--glass-frost, 0.52), 0.52)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.1), 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.glass-surface.glass-surface--on-light .glass-surface__content,
+.glass-surface.glass-surface--on-light .island-btn,
+.glass-surface.glass-surface--on-light .island-btn svg,
+.glass-surface.glass-surface--on-light .nav-island-search-btn,
+.glass-surface.glass-surface--on-light .nav-island-search-btn svg,
+.glass-surface.glass-surface--on-light .hero-icon-btn,
+.glass-surface.glass-surface--on-light .more-menu-item,
+.glass-surface.glass-surface--on-light #search-page-input {
+    color: #0a0a0c !important;
+}
+
+.glass-surface.glass-surface--on-light #search-page-input::placeholder {
+    color: rgba(10, 10, 12, 0.62) !important;
+}
+
+.glass-surface.glass-surface--on-light .hero-icon-btn:first-child {
+    background: linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.16)) right center / 1px 50% no-repeat;
+}
+
+.glass-surface.glass-surface--on-light .more-menu-divider {
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.glass-surface.glass-surface--on-light .more-menu-item:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.glass-surface.glass-surface--on-light .more-menu-item.active i {
+    color: #0a0a0c !important;
+}
+
+.glass-surface.glass-surface--on-light .search-page-clear {
+    background: rgba(0, 0, 0, 0.1);
+    color: #0a0a0c;
+}
+
+.glass-surface.glass-surface--on-light .search-ai-enter-hint {
+    background: rgba(0, 0, 0, 0.08);
+    color: rgba(10, 10, 12, 0.78);
+}
+
+.glass-surface.glass-surface--on-light.search-mode-pill.active .glass-surface__content {
+    color: var(--button-primary-text) !important;
+}
+
+body.no-liquid-glass .glass-surface--svg {
+    backdrop-filter: blur(14px) saturate(1.6) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.6) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.no-liquid-glass .glass-surface__filter {
+    display: none !important;
+}
+
+.tv-mode .glass-surface--svg {
+    backdrop-filter: blur(12px) saturate(1.4) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
+    background: rgba(20, 20, 24, 0.7) !important;
+}

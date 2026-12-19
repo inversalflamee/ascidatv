@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ascida</title>
+    <script>
+        if (window.location.hostname === "localhost" && window.location.port === "4890") {
+            window.location.replace(window.location.href.replace(":4890", ":4892"));
+        }
+    </script>
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/images/icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link rel="preconnect" href="https://gwgozmgvnbceqzbktpnp.supabase.co" crossorigin />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
+
+    <link rel="stylesheet" href="/src/css/base/variables-reset.css" />
+    <link rel="stylesheet" href="/src/css/base/tooltip.css" />
+    <link rel="stylesheet" href="/src/css/layout/navbar.css" />
+    <link rel="stylesheet" href="/src/css/components/content-cards.css" />
+    <link rel="stylesheet" href="/src/css/components/glass-surface.css" />
+    <link rel="stylesheet" href="/src/css/components/hero-banner.css" />
+    <link rel="stylesheet" href="/src/css/components/overlay.css" />
+    <link rel="stylesheet" href="/src/css/utilities/responsive-misc.css" />
+    <link rel="stylesheet" href="/src/css/keyframes.css" />
+    <link rel="stylesheet" href="/src/css/base/dmca-overlay.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/src/css/components/maintenance-banner.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="/src/css/components/footer.css" media="print" onload="this.media='all'" />
+
+    <meta name="description"
+        content="Welcome to Ascida, your all-in-one entertainment platform for movies and TV shows." />
+    <meta name="keywords" content="Ascida, home, streaming, movies, TV shows, entertainment" />
+    <meta name="author" content="Ascida Team" />
+
+    <meta property="og:title" content="Ascida" />
+    <meta property="og:description"
+        content="Stream movies and TV shows on Ascida. Discover trending content and enjoy entertainment in one place." />
+    <meta property="og:image" content="/assets/images/thumbnail.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vyla.cc" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ascida" />
+    <meta name="twitter:description" content="Start streaming movies and TV shows with Ascida today." />
+    <meta name="twitter:image" content="/assets/images/thumbnail.png" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Ascida",
+      "url": "https://vyla.cc/",
+      "description": "Ascida is your go-to platform for streaming movies, TV shows all in one place.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://vyla.cc/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <style>
+        body:not([data-page-context="home"]) .hero-banner-background {
+            background-image: url('/assets/images/support/background.png');
+        }
+    </style>
+    <script>
+        window.VylaConfig = {
+            ITEMS_PER_PAGE_MOVIES: 48,
+            ITEMS_PER_PAGE_TVSHOWS: 48
+        };
+
+        (function () {
+            var enabled = true;
+            var bannerEnabled = true;
+            var feedsEnabled = true;
+            try {
+                if (localStorage.getItem('vyla_carousel_enabled') === 'false') enabled = false;
+                if (localStorage.getItem('vyla_banner_view') === 'false') bannerEnabled = false;
+                var s = localStorage.getItem('vyla_settings');
+                if (s) {
+                    var parsed = JSON.parse(s);
+                    if (parsed.vyla_carousel_enabled === false) enabled = false;
+                    if (parsed.vyla_banner_view === false) bannerEnabled = false;
+                    if (parsed.vyla_show_home_feeds === false) feedsEnabled = false;
+                }
+            } catch (e) { }
+            window.__vylaFeedsDisabled = !feedsEnabled;
+            if (!bannerEnabled) {
+                var bannerCss = '#promotion-container { display: none !important; }';
+                var bannerStyle = document.createElement('style');
+                bannerStyle.id = 'initial-banner-state';
+                bannerStyle.appendChild(document.createTextNode(bannerCss));
+                document.head.appendChild(bannerStyle);
+            } else if (!enabled) {
+                var css = '#homePageHeroBanner{height:70vh!important;min-height:auto!important;max-height:none!important;padding-top:0!important;padding-bottom:0!important}#minimal-hero-container{display:flex!important}.hero-banner-content,.hero-banner-background,.hero-carousel-nav-container,#heroPrevBtn,#heroNextBtn{display:none!important}';
+                var style = document.createElement('style');
+                style.id = 'initial-hero-state';
+                style.appendChild(document.createTextNode(css));
+                document.head.appendChild(style);
+            }
+            if (!feedsEnabled) {
+                var feedCss = '.tab-content, #home-tabs, #discover-content .content-row-wrapper, #spotlight-carousel, #spotlight-skeleton{display:none!important;}#home-hidden-feed-placeholder{display:flex!important;}';
+                var feedStyle = document.createElement('style');
+                feedStyle.id = 'initial-feed-state';
+                feedStyle.appendChild(document.createTextNode(feedCss));
+                document.head.appendChild(feedStyle);
+            }
+        })();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.__vylaFeedsDisabled) return;
+            const grids = document.querySelectorAll('#discover-content .content-row-wrapper:not(.hidden) .search-results-grid');
+            let skeletonsHTML = '';
+            for (let i = 0; i < 8; i++) {
+                skeletonsHTML += '<div class="content-card"><div class="skeleton-card" style="margin-bottom: var(--spacing-sm);"></div></div>';
+            }
+            grids.forEach((grid, idx) => {
+                if (idx < 4 && grid.children.length === 0) {
+                    grid.innerHTML = skeletonsHTML;
+                }
+            });
+        });
+
+    </script>
+</head>
+
+<body data-page-context="home">
+
+    <div class="nav-island-container" id="mainNavbar">
+        <div class="nav-island-row">
+            <div class="nav-island-main" id="navIslandMain">
+                <button class="island-btn active" data-tab="discover" data-tooltip="Home" aria-label="Home">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M22 12.2039V13.725C22 17.6258 22 19.5763 20.8284 20.7881C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.7881C2 19.5763 2 17.6258 2 13.725V12.2039C2 9.91549 2 8.77128 2.5192 7.82274C3.0384 6.87421 3.98695 6.28551 5.88403 5.10813L7.88403 3.86687C9.88939 2.62229 10.8921 2 12 2C13.1079 2 14.1106 2.62229 16.116 3.86687L18.116 5.10812C20.0131 6.28551 20.9616 6.87421 21.4808 7.82274"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                            <path d="M15 18H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            </path>
+                        </g>
+                    </svg>
+                </button>
+
+                <button class="island-btn" data-tab="movies" data-tooltip="Movies" aria-label="Movies">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <rect width="18" height="18" rx="3" transform="matrix(1.39071e-07 1 1 -1.39071e-07 3 3)"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </rect>
+                            <line x1="7" y1="4" x2="7" y2="20" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="6" y1="8" x2="3" y2="8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="21" y1="8" x2="18" y2="8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="6" y1="16" x2="3" y2="16" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="21" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="17" y1="4" x2="17" y2="20" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <path d="M21 12L3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            </path>
+                        </g>
+                    </svg>
+                </button>
+
+                <button class="island-btn" data-tab="tv-shows" data-tooltip="TV Shows" aria-label="TV Shows">
+                    <svg viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M26 26.75h-20c-0.69 0-1.25 0.56-1.25 1.25s0.56 1.25 1.25 1.25v0h20c0.69 0 1.25-0.56 1.25-1.25s-0.56-1.25-1.25-1.25v0zM28 2.75h-24c-1.794 0.002-3.248 1.456-3.25 3.25v16c0.002 1.794 1.456 3.248 3.25 3.25h24c1.794-0.001 3.249-1.456 3.25-3.25v-16c-0.002-1.794-1.456-3.248-3.25-3.25h-0zM28.75 22c-0 0.414-0.336 0.75-0.75 0.75h-24c-0.414-0-0.75-0.336-0.75-0.75v-16c0.001-0.414 0.336-0.749 0.75-0.75h24c0.414 0 0.75 0.336 0.75 0.75v0z"
+                            fill="currentColor"></path>
+                    </svg>
+                </button>
+
+                <button class="island-btn" data-tab="anime" data-tooltip="Anime" aria-label="Anime">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" version="1.1" fill="none"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+                        <path d="m2.75 9.25 1.5 2.5 2 1.5m-4.5 0 1 1m1.5-2.5-1.5 1.5m3-1 8.5-8.5v-2h-2l-8.5 8.5">
+                        </path>
+                        <path
+                            d="m10.25 12.25-2.25-2.25m2-2 2.25 2.25m1-1-1.5 2.5-2 1.5m4.5 0-1 1m-1.5-2.5 1.5 1.5m-7.25-5.25-4.25-4.25v-2h2l4.25 4.25">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="nav-island-secondary" id="navIslandSecondary">
+                <button class="island-btn" id="settings-btn-island" data-tooltip="Settings" aria-label="Settings">
+                    <img id="navbar-avatar-img" src="/assets/images/icon.png" alt="" class="navbar-avatar-img">
+                </button>
+
+                <button class="island-btn nav-island-search-btn search-toggle-button" id="navbarSearchToggle"
+                    data-tooltip="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path
+                                d="M15.7955 15.8111L21 21M18 10.5C18 14.6421 14.6421 18 10.5 18C6.35786 18 3 14.6421 3 10.5C3 6.35786 6.35786 3 10.5 3C14.6421 3 18 6.35786 18 10.5Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </g>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <p class="nav-island-subtitle"></p>
+    </div>
+
+    <main class="main-content" id="main-content" role="main">
+        <section id="home-page" class="page-section active content-section" aria-label="Home page">
+            <div id="main-content-container">
+                <div class="hero-banner" id="homePageHeroBanner">
+                    <div id="minimal-hero-container" class="hidden">
+                        <div class="hero-fade-top"></div>
+                        <div id="hero-particles"></div>
+                        <div class="minimal-hero-content active" id="minimal-hero-content">
+                            <h1 id="greeting-text"></h1>
+                        </div>
+                        <div class="hero-fade-bottom"></div>
+                    </div>
+                    <div class="hero-banner-background" id="heroBannerBackground"></div>
+                    <div class="hero-banner-content container">
+
+                        <div class="hero-poster-container loading-state" id="heroPosterContainer">
+                            <img id="heroPosterImage" alt="Hero poster" class="hidden" width="280" height="420"
+                                fetchpriority="high" decoding="async">
+                        </div>
+
+                        <div class="hero-info-wrapper">
+                            <div class="hero-badge-row"></div>
+                            <h1 id="heroBannerTitle" class="loading-state" aria-live="polite">
+                                <span>Loading Title...</span>
+                            </h1>
+                            <div class="hero-meta-row"></div>
+                            <div id="heroBannerOverview" class="loading-state" aria-live="polite">
+                            </div>
+                            <div class="hero-banner-actions">
+                                <button type="button" class="cta-button hero-play-btn" id="heroBannerPlayBtn"
+                                    aria-label="Play content" data-tooltip="Play">
+                                    Play </button>
+                                <div class="hero-icon-group">
+                                    <button type="button" class="hero-icon-btn" id="heroBannerAddBtn"
+                                        aria-label="Add to watch later" data-tooltip="Add to Watchlist">
+                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="hero-icon-btn" id="heroBannerMoreInfoBtn"
+                                        aria-label="More information" data-tooltip="More Info">
+                                        <svg stroke="currentColor" fill="currentColor" stroke-width="0"
+                                            viewBox="0 0 24 24" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 7H13V9H11V7ZM11 11H13V17H11V11Z">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="hero-carousel-nav-container">
+                        <div class="hero-carousel-nav" id="heroCarouselNav">
+                            <div class="skeleton-carousel-dot"></div>
+                            <div class="skeleton-carousel-dot"></div>
+                            <div class="skeleton-carousel-dot visible active"></div>
+                            <div class="skeleton-carousel-dot"></div>
+                            <div class="skeleton-carousel-dot"></div>
+                        </div>
+                    </div>
+                    <button class="hero-carousel-arrow hero-carousel-prev" id="heroPrevBtn" aria-label="Previous slide"
+                        data-tooltip="Previous">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="hero-carousel-arrow hero-carousel-next" id="heroNextBtn" aria-label="Next slide"
+                        data-tooltip="Next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="container">
+
+                <div id="home-hidden-feed-placeholder" class="empty-state">
+                    <div class="hidden-feed-content"
+                        style="display: flex; flex-direction: column; align-items: center;">
+                        <p class="empty-state-title">Home Feeds Hidden</p>
+                        <p class="empty-state-subtitle">Use the search bar to find movies and TV shows.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promotion-container" id="promotion-container">
+                <a href="https://babymaker.mysellauth.com/" target="_blank" rel="noopener noreferrer"
+                    class="promotion-card">
+                    <div class="promotion-img-wrapper">
+                        <span class="ad-badge">AD</span>
+
+                        <button type="button" class="promotion-close-btn" aria-label="Close advertisement">
+                            &times;
+                        </button>
+
+                        <img src="/assets/images/promotions/babymaker.gif" alt="Promotion Logo" class="promotion-img"
+                            width="450" height="125" loading="lazy" decoding="async">
+                    </div>
+
+                    <div class="promotion-description">
+                        <p>Independent third-party ad. We are not affiliated with the advertiser.</p>
+                    </div>
+                </a>
+            </div>
+
+            <script>
+                const promotionContainer = document.getElementById("promotion-container");
+                const promotionCloseBtn = document.querySelector(".promotion-close-btn");
+
+                promotionCloseBtn?.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    promotionContainer.remove();
+                });
+            </script>
+
+            <div id="discover-content" class="tab-content active">
+                <div class="container">
+
+                    <div id="spotlight-carousel" class="spotlight-carousel-wrapper" data-spotlight-genre="trending"
+                        data-title="Spotlight" data-subtitle="Featured &amp; Trending Worldwide"
+                        style="display: none !important;">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Spotlight</h2>
+                                <p class="row-header-subtitle">Featured &amp; Trending Worldwide</p>
+                            </div>
+                        </div>
+                        <div class="spotlight-track"></div>
+                    </div>
+
+                    <div class="content-row-wrapper hidden" id="history-section">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Continue Watching</h2>
+                            </div>
+                            <button id="clear-history-btn"
+                                style="background:transparent; border:none; color:var(--secondary-text-color); cursor:pointer; font-size:0.9rem;">Clear
+                                All</button>
+                        </div>
+                        <div class="search-results-grid" id="history-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper hidden" id="favorites-section">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Your Favorites</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="favorites-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper hidden" id="watch-later-section">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Watch Later</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="watch-later-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper hidden" id="personalized-recommendations-section">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Picked For You</h2>
+                                <p class="row-header-subtitle">Based on your viewing history</p>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="personalized-recommendations-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>My Favorite Media</h2>
+                                <p class="row-header-subtitle">My personal favorite movies and shows.</p>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="staff-picks-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"sort_by": "primary_release_date.desc", "vote_count.gte": 50}' data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Latest Releases</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="discover-latest-releases-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"sort_by": "popularity.desc", "vote_count.gte": 500, "vote_average.gte": 7}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>4K Releases</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="awards-season-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/movie/top_rated" data-params='{"region": "US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Top Rated</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="community-favorites-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_watch_providers": "8", "watch_region": "US", "sort_by": "popularity.desc"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Netflix Movies</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="hbo-highlights-grid"></div>
+                    </div>
+
+                    <div class="spotlight-carousel-wrapper" data-spotlight-genre="action"
+                        data-title="Action &amp; Adventure Spotlight" data-subtitle="High adrenaline blockbusters">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Action &amp; Adventure Spotlight</h2>
+                                <p class="row-header-subtitle">High adrenaline blockbusters</p>
+                            </div>
+                        </div>
+                        <div class="spotlight-track"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "28", "sort_by": "popularity.desc", "vote_count.gte": 100}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Action Movies</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="action-movies-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/trending/all/day" data-params='{}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Trending Now</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="trending-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/tv"
+                        data-params='{"with_genres": "18", "sort_by": "popularity.desc", "vote_count.gte": 100}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Engaging Dramas</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="drama-series-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "35", "sort_by": "popularity.desc", "vote_count.gte": 100}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Comedy Hits</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="comedy-movies-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/tv"
+                        data-params='{"with_genres": "9648,80", "sort_by": "popularity.desc", "vote_count.gte": 60}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Crime &amp; Mystery</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="mystery-series-grid"></div>
+                    </div>
+
+                    <div class="spotlight-carousel-wrapper" data-spotlight-genre="scifi"
+                        data-title="Sci-Fi &amp; Fantasy Spotlight" data-subtitle="Worlds beyond our imagination">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Sci-Fi &amp; Fantasy Spotlight</h2>
+                                <p class="row-header-subtitle">Worlds beyond our imagination</p>
+                            </div>
+                        </div>
+                        <div class="spotlight-track"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "878", "sort_by": "popularity.desc", "vote_count.gte": 100}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Sci-Fi Movies</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="scifi-movies-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "16", "sort_by": "popularity.desc", "vote_count.gte": 80}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Animated Worlds</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="animation-movies-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "27", "sort_by": "popularity.desc", "vote_count.gte": 80}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Horror &amp; Thrillers</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="horror-movies-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/tv"
+                        data-params='{"with_genres": "10765", "sort_by": "popularity.desc", "vote_count.gte": 80}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Sci-Fi &amp; Fantasy TV</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="scifi-tv-grid"></div>
+                    </div>
+
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "10749,18", "sort_by": "popularity.desc", "vote_count.gte": 80}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Romance &amp; Drama</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="romance-movies-grid"></div>
+                    </div>
+
+                    <div class="spotlight-carousel-wrapper" data-spotlight-genre="animation"
+                        data-title="Animation Spotlight" data-subtitle="Stunning visual stories for all ages">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Animation Spotlight</h2>
+                                <p class="row-header-subtitle">Stunning visual stories for all ages</p>
+                            </div>
+                        </div>
+                        <div class="spotlight-track"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="movies-content" class="tab-content">
+                <div class="container">
+                    <div class="content-row-wrapper" data-endpoint="/movie/now_playing" data-params='{"region": "US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>In Cinemas</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="movies-latest-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"sort_by": "popularity.desc", "vote_count.gte": 500, "vote_average.gte": 7}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>4K Releases</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="movies-4k-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/movie/top_rated" data-params='{"region": "US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Top Rated</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="movies-top-rated-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2 id="movies-provider-title">Movies on Netflix</h2>
+                            </div>
+                            <div class="custom-select-wrapper subtle-dropdown">
+                                <span id="movies-provider-selected">Netflix</span>
+                                <i class="fas fa-sort"></i>
+                                <select id="movies-provider-select" aria-label="Select Streaming Provider"></select>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="movies-provider-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2 id="movies-genre-title">Action Movies</h2>
+                            </div>
+                            <div class="custom-select-wrapper subtle-dropdown">
+                                <span id="movies-genre-selected">Action</span>
+                                <i class="fas fa-sort"></i>
+                                <select id="movies-genre-select" aria-label="Select Movie Genre"></select>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="movies-genre-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tv-shows-content" class="tab-content">
+                <div class="container">
+                    <div class="content-row-wrapper" data-endpoint="/tv/on_the_air" data-params='{"language": "en-US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>On The Air</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="tv-on-the-air-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/tv/top_rated" data-params='{"language": "en-US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Top Rated</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="tv-top-rated-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/tv/popular" data-params='{"language": "en-US"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Most Popular</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="tv-popular-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2 id="tv-provider-title">Shows on Netflix</h2>
+                            </div>
+                            <div class="custom-select-wrapper subtle-dropdown">
+                                <span id="tv-provider-selected">Netflix</span>
+                                <i class="fas fa-sort"></i>
+                                <select id="tv-provider-select" aria-label="Select Streaming Provider"></select>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="tv-provider-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2 id="tv-genre-title">Action &amp; Adventure</h2>
+                            </div>
+                            <div class="custom-select-wrapper subtle-dropdown">
+                                <span id="tv-genre-selected">Action &amp; Adventure</span>
+                                <i class="fas fa-sort"></i>
+                                <select id="tv-genre-select" aria-label="Select TV Show Genre"></select>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="tv-genre-grid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="anime-content" class="tab-content">
+                <div class="container">
+                    <div class="content-row-wrapper" data-endpoint="/discover/tv"
+                        data-params='{"with_genres": "16", "with_original_language": "ja", "sort_by": "popularity.desc"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Trending Anime Series</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="anime-trending-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/discover/tv"
+                        data-params='{"with_genres": "16", "with_original_language": "ja", "sort_by": "vote_average.desc", "vote_count.gte": 100}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Top Rated Anime</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="anime-top-rated-grid"></div>
+                    </div>
+                    <div class="content-row-wrapper" data-endpoint="/discover/movie"
+                        data-params='{"with_genres": "16", "with_original_language": "ja", "sort_by": "popularity.desc"}'
+                        data-row-page="1">
+                        <div class="content-row-header">
+                            <div class="row-header-title-group">
+                                <h2>Anime Movies</h2>
+                            </div>
+                        </div>
+                        <div class="search-results-grid" id="anime-movies-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="search-page" class="page-section content-section" aria-label="Search page">
+            <div class="search-ambient-bg" id="search-ambient-bg" aria-hidden="true">
+                <div class="search-ambient-layer" id="search-bg-layer-a"></div>
+                <div class="search-ambient-layer" id="search-bg-layer-b"></div>
+                <div class="search-ambient-vignette"></div>
+            </div>
+
+            <div class="search-page-inner">
+                <header class="search-page-header">
+                    <h1 id="search-page-heading">What would you like to watch?</h1>
+                    <div class="search-page-input-wrap">
+                        <i class="fas fa-search search-page-input-icon" aria-hidden="true"></i>
+                        <input type="text" id="search-page-input" placeholder="Search movies, TV shows, people..."
+                            aria-label="Search Ascida" autocomplete="off">
+                        <span id="search-ai-enter-hint" class="search-ai-enter-hint hidden">Press Enter</span>
+                        <button type="button" id="search-page-clear" class="search-page-clear hidden"
+                            aria-label="Clear search">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="search-mode-pills" id="search-mode-pills" role="tablist" aria-label="Search mode">
+                        <button type="button" class="search-mode-pill active" data-mode="titles" role="tab"
+                            aria-selected="true">
+                            <i class="fas fa-film" aria-hidden="true"></i>
+                            <span>Titles</span>
+                        </button>
+                        <button type="button" class="search-mode-pill" data-mode="people" role="tab"
+                            aria-selected="false">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            <span>People</span>
+                        </button>
+                        <button type="button" class="search-mode-pill" data-mode="ai" role="tab" aria-selected="false">
+                            <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                            <span>AI Search</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div id="search-page-status" class="search-page-status hidden"></div>
+                <div id="search-page-grid" class="search-page-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="support-wrapper">
+        <img id="support-image" src="/assets/images/support/background.png" alt="Support background" width="1350"
+            height="759" loading="lazy" decoding="async" />
+
+        <div class="support-container">
+            <div class="support-card">
+                <div class="support-card-content">
+                    <div class="support-text-block">
+                        <p class="support-title">Need help?</p>
+                        <p class="support-description">
+                            Get help with issues, browse common solutions, view service status updates, and more.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-button-wrapper">
+            <a href="/discord" class="cta-button" role="button">Get Support</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Ascida</h4>
+                <p>Ascida is a passion project born from a love for film and television.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Backup Site:</h4>
+                <p><a href="https://vyla.qzz.io" target="_blank" rel="noopener">https://vyla.qzz.io</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/terms-of-service">Terms of Service</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/about-us">About Us</a>
+                <a href="https://vyla.cc/misc/project/DMCA" target="_blank" rel="noopener">DMCA</a>
+            </div>
+            <div class="footer-section">
+                <h4>Our API</h4>
+                <a href="https://vyla.cc" target="_blank" rel="noopener">Documentation</a>
+            </div>
+            <div class="footer-section">
+                <h4>Join our Discord</h4>
+                <div class="social-links">
+                    <a href="/discord" target="_blank" rel="noopener">
+                        <i class="fab fa-discord"></i> Discord
+                    </a>
+                </div>
+            </div>
+            <img src="https://app.greenweb.org/api/v3/greencheckimage/vyla.cc"
+                alt="This website runs on green hosting - verified by thegreenwebfoundation.org" width="200" height="95"
+                loading="lazy" decoding="async">
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ascida Entertainment. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="login-modal-overlay" class="login-modal-overlay">
+        <div class="login-modal-backdrop"></div>
+        <div class="login-modal-pane">
+            <div class="login-background">
+                <div class="background-scroller" id="background-scroller-modal"></div>
+            </div>
+            <div class="login-form-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab-slider"></div>
+                    <button type="button" class="tab-button active" data-tab="login">Login</button>
+                    <button type="button" class="tab-button" data-tab="signup">Sign Up</button>
+                </div>
+                <h2>Welcome to Ascida</h2>
+                <p id="auth-prompt">Sign in to your account to continue.</p>
+                <form class="login-form" id="login-form" onsubmit="event.preventDefault(); return false;">
+                    <div class="input-group">
+                        <input type="text" id="username-input" class="auth-input" placeholder="Username" required
+                            autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password-input" class="auth-input" placeholder="Password" required
+                            autocomplete="current-password">
+                    </div>
+
+                    <div id="confirm-password-container" class="form-field-wrapper">
+                        <div class="input-group">
+                            <input type="password" id="confirm-password-input" class="auth-input"
+                                placeholder="Confirm Password" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <div id="terms-container" class="form-field-wrapper">
+                        <div class="terms-content">
+                            <input type="checkbox" id="terms-checkbox">
+                            <label for="terms-checkbox">I agree to the <a href="/terms-of-service/" target="_blank"
+                                    rel="noopener noreferrer">Terms of Service</a> and <a href="/privacy-policy/"
+                                    target="_blank" rel="noopener noreferrer">Privacy
+                                    Policy</a>.</label>
+                        </div>
+                    </div>
+
+                    <div id="turnstile-widget-container"></div>
+
+                    <div class="login-actions">
+                        <button type="button" class="cta-button" id="auth-action-btn">Login</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="pwa-install-banner" class="pwa-install-banner hidden">
+        <div class="pwa-install-content">
+            <img src="/assets/images/icon.png" alt="Ascida App Icon" class="pwa-icon" width="52" height="52">
+            <div class="pwa-text-content">
+                <p id="pwa-install-message">Install Ascida for a better experience!</p>
+                <button id="pwa-install-button" class="hidden">Install App</button>
+            </div>
+        </div>
+        <button id="pwa-dismiss-button" class="pwa-dismiss-button" aria-label="Dismiss PWA install prompt">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="media-preview-overlay" id="media-preview-modal">
+        <div class="media-preview-pane">
+            <div class="media-preview-body">
+                <div class="media-preview-iframe-wrapper">
+                    <iframe id="media-preview-iframe" style="border: none;"
+                        allow="fullscreen; autoplay; encrypted-media; picture-in-picture">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <div id="custom-confirm-overlay" class="custom-confirm-overlay">
+        <div class="custom-confirm-box">
+            <h3 id="custom-confirm-title">Are you sure?</h3>
+            <p id="custom-confirm-message">This action cannot be undone.</p>
+            <div class="custom-confirm-actions">
+                <button id="custom-confirm-cancel-btn" class="cta-button outline">Cancel</button>
+                <button id="custom-confirm-ok-btn" class="cta-button">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-overlay">
+        <div class="details-overlay-backdrop"></div>
+        <div class="details-overlay-pane">
+            <div class="drag-handle"></div>
+            <h2 id="settings-title">Settings</h2>
+            <div class="settings-navigation-header">
+                <button id="settings-back-btn" class="settings-back-btn hidden">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="details-overlay-close" aria-label="Close Settings">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="details-overlay-scroll-container" data-lenis-prevent>
+
+                <div id="settings-main-view" class="settings-view active">
+                    <div class="settings-profile-header" id="settings-profile-header">
+                        <div class="profile-avatar-container">
+                            <img id="settings-current-avatar" src="/assets/images/icon.png" alt="Profile" width="50"
+                                height="50">
+                        </div>
+                        <div class="profile-info-text">
+                            <h3 id="settings-current-username">Guest</h3>
+                            <p id="settings-profile-status">Member</p>
+                        </div>
+                        <button id="edit-profile-btn" class="edit-profile-pill">Edit</button>
+                    </div>
+
+                    <div class="settings-list-group">
+                        <div class="settings-nav-group" data-group="tab-general">
+                            <button class="settings-list-item" data-target="tab-general">
+                                <span class="list-item-text">
+                                    <span class="list-item-label">General</span>
+                                    <span class="list-item-subtitle">Hero carousel, feeds &amp; details modal</span>
+                                </span>
+                                <i class="fas fa-chevron-down settings-group-chevron" aria-hidden="true"></i>
+                                <i class="fas fa-chevron-right list-item-arrow"></i>
+                            </button>
+                            <div class="settings-sub-list">
+                                <div class="settings-sub-list-inner">
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-carousel-toggle">Hero
+                                        Carousel</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-home-feeds-toggle">Home
+                                        Feeds</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-banner-view-toggle">Ad
+                                        Banner</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-hide-history-toggle">Hide
+                                        History</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-details-modal-toggle">Details Modal</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-nav-group" data-group="tab-appearance">
+                            <button class="settings-list-item" data-target="tab-appearance">
+                                <span class="list-item-text">
+                                    <span class="list-item-label">Appearance</span>
+                                    <span class="list-item-subtitle">Themes, typography &amp; navigation</span>
+                                </span>
+                                <i class="fas fa-chevron-down settings-group-chevron" aria-hidden="true"></i>
+                                <i class="fas fa-chevron-right list-item-arrow"></i>
+                            </button>
+                            <div class="settings-sub-list">
+                                <div class="settings-sub-list-inner">
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-text-titles-toggle">Display
+                                        &amp; Motion</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-nav-position-select">Navigation Position</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-font-size">Font
+                                        Size</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="settings-themes-anchor">Themes</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-nav-group" data-group="tab-playback">
+                            <button class="settings-list-item" data-target="tab-playback">
+                                <span class="list-item-text">
+                                    <span class="list-item-label">Playback</span>
+                                    <span class="list-item-subtitle">Trailers, image quality &amp; source</span>
+                                </span>
+                                <i class="fas fa-chevron-down settings-group-chevron" aria-hidden="true"></i>
+                                <i class="fas fa-chevron-right list-item-arrow"></i>
+                            </button>
+                            <div class="settings-sub-list">
+                                <div class="settings-sub-list-inner">
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-trailer-toggle">Trailer
+                                        Backgrounds</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-low-quality-toggle">Low
+                                        Quality Images</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-player-source">Default
+                                        Source</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-source-only-select">Source Selection</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-nav-group" data-group="tab-advanced">
+                            <button class="settings-list-item" data-target="tab-advanced">
+                                <span class="list-item-text">
+                                    <span class="list-item-label">Advanced</span>
+                                    <span class="list-item-subtitle">Region, export data &amp; cache</span>
+                                </span>
+                                <i class="fas fa-chevron-down settings-group-chevron" aria-hidden="true"></i>
+                                <i class="fas fa-chevron-right list-item-arrow"></i>
+                            </button>
+                            <div class="settings-sub-list">
+                                <div class="settings-sub-list-inner">
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-region-select">Streaming
+                                        Region</button>
+                                    <button type="button" class="settings-sub-item"
+                                        data-scroll-target="setting-export-btn">Export &amp;
+                                        Cache</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="settings-list-group">
+                        <button class="settings-list-item" id="settings-logout-btn">
+                            <div class="list-item-icon"><i class="fas fa-sign-out-alt"></i></div>
+                            <span class="list-item-label">Log Out</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-sections-column" id="settings-sections-column">
+                    <div id="settings-profile-edit-view" class="settings-view">
+                        <div class="settings-section-heading">
+                            <h3>Edit Profile</h3>
+                            <p>Update your display avatar and public username.</p>
+                        </div>
+                        <div class="profile-edit-container">
+                            <div class="avatar-edit-section">
+                                <img id="preview-avatar-large" src="/assets/images/icon.png" alt="Avatar Preview"
+                                    width="120" height="120">
+                                <input type="file" id="avatar-upload-input" accept="image/*" hidden>
+                                <button id="trigger-avatar-upload" class="change-photo-btn">Change
+                                    Photo</button>
+                            </div>
+
+                            <div class="avatar-presets-grid">
+                                <button class="avatar-preset upload-btn" id="custom-upload-trigger"
+                                    aria-label="Upload Custom Image">
+                                    <i class="fas fa-upload"></i>
+                                </button>
+                                <button class="avatar-preset" data-src="/assets/images/icon.png"><img
+                                        src="/assets/images/icon.png" alt="Preset 1" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image.png"><img
+                                        src="/assets/images/avatar-image.png" alt="Preset 2" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image-2.png"><img
+                                        src="/assets/images/avatar-image-2.png" alt="Preset 3" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image-3.png"><img
+                                        src="/assets/images/avatar-image-3.png" alt="Preset 4" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image-4.png"><img
+                                        src="/assets/images/avatar-image-4.png" alt="Preset 5" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image-5.png"><img
+                                        src="/assets/images/avatar-image-5.png" alt="Preset 6" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                                <button class="avatar-preset" data-src="/assets/images/avatar-image-6.png"><img
+                                        src="/assets/images/avatar-image-6.png" alt="Preset 7" width="48" height="48"
+                                        loading="lazy" decoding="async"></button>
+                            </div>
+
+                            <div class="settings-list-group input-group">
+                                <div class="settings-input-row">
+                                    <label>Username</label>
+                                    <input type="text" id="edit-username-input" placeholder="Username">
+                                </div>
+                            </div>
+
+                            <div class="settings-description-text">
+                                Usernames must be unique and at least 3 characters long.
+                            </div>
+
+                            <div class="profile-save-actions">
+                                <button type="button" id="cancel-profile-btn"
+                                    class="settings-action-pill profile-cancel-btn">Cancel</button>
+                                <button type="button" id="save-profile-btn" class="cta-button full-width">Save
+                                    Changes</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-general" class="settings-view">
+                        <div class="settings-section-heading">
+                            <h3>General</h3>
+                            <p>Control your home hero carousel, curated rows, and modal behavior.</p>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Hero Carousel</span>
+                                    <p class="setting-description">Enable the large rotating spotlight banner on
+                                        the
+                                        home
+                                        page.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-carousel-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Home Feeds</span>
+                                    <p class="setting-description">Show curated rows like History and Favorites
+                                        on the
+                                        home
+                                        page.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-home-feeds-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Advertisement Banner View</span>
+                                    <p class="setting-description">Display the advertisement top banner on the
+                                        home
+                                        page.
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-banner-view-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Hide History</span>
+                                    <p class="setting-description">Remove the Continue Watching row from your
+                                        home feed.
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-hide-history-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Show Details Modal</span>
+                                    <p class="setting-description">Open content details in a popup instead of
+                                        playing
+                                        immediately.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-details-modal-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-appearance" class="settings-view">
+                        <div class="settings-section-heading">
+                            <h3>Appearance</h3>
+                            <p>Customize themes, readability, motion, and navigation island placement.</p>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Text Titles</span>
+                                    <p class="setting-description">Display plain text titles instead of logo
+                                        images.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-text-titles-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Dyslexia Friendly</span>
+                                    <p class="setting-description">Switch to the OpenDyslexic font for better
+                                        readability.
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-opendyslexic">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Reduced Motion</span>
+                                    <p class="setting-description">Disable animations and background effects.
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-reduced-motion-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Dynamic Coloring</span>
+                                    <p class="setting-description">Adapt interface colors based on content
+                                        artwork.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-dynamic-coloring-toggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item column">
+                                <div class="setting-text mb-2">
+                                    <span class="setting-label">Navigation Position</span>
+                                    <p class="setting-description">Choose whether the island is positioned at
+                                        the top or
+                                        bottom.</p>
+                                </div>
+                                <div class="custom-select-wrapper full-width">
+                                    <select id="setting-nav-position-select">
+                                        <option value="top">Top</option>
+                                        <option value="bottom">Bottom</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="setting-item column">
+                                <div class="setting-range-header">
+                                    <span class="setting-label">Font Size</span>
+                                    <span class="setting-value-display" id="setting-font-size-val">14.5</span>
+                                </div>
+                                <p class="setting-description">Scale the text size across the interface.</p>
+                                <div class="setting-range-wrapper">
+                                    <input type="range" id="setting-font-size" min="12" max="22" step="0.5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="settings-section-title" id="settings-themes-anchor">Themes</h4>
+                        <div class="theme-grid-advanced">
+                            <button type="button" class="theme-option" data-theme="default">
+                                <div class="theme-preview-card default-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Default</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="obsidian">
+                                <div class="theme-preview-card obsidian-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Obsidian</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="graphite">
+                                <div class="theme-preview-card graphite-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Graphite</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="nordic">
+                                <div class="theme-preview-card nordic-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Nordic</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="espresso">
+                                <div class="theme-preview-card espresso-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Espresso</span>
+                            </button>
+                            <button type="button" class="theme-option" data-theme="vesper">
+                                <div class="theme-preview-card vesper-preview">
+                                    <div class="preview-island-bar"><span class="preview-island-pill"></span><span
+                                            class="preview-island-search"></span></div>
+                                    <div class="preview-hero-stage">
+                                        <div class="preview-hero-poster"></div>
+                                        <div class="preview-hero-meta"><span class="preview-title-bar"></span><span
+                                                class="preview-sub-bar"></span>
+                                            <div class="preview-cta-row"><span class="preview-play-pill"></span><span
+                                                    class="preview-icon-pill"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-cards-row">
+                                        <span></span><span></span><span></span><span></span>
+                                    </div>
+                                    <div class="active-indicator"><i class="fas fa-check"></i></div>
+                                </div>
+                                <span>Vesper</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-playback" class="settings-view">
+                        <div class="settings-section-heading">
+                            <h3>Playback</h3>
+                            <p>Manage background trailers, artwork quality, and default streaming provider.</p>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Trailer Backgrounds</span>
+                                    <p class="setting-description">Play video trailers in the background of
+                                        detail
+                                        pages.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-trailer-toggle">
+
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-label">Low Quality Images</span>
+                                    <p class="setting-description">Load smaller images to save bandwidth.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="setting-low-quality-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item column">
+                                <div class="setting-text mb-2">
+                                    <span class="setting-label">Default Source</span>
+                                    <p class="setting-description">Choose your preferred streaming provider.</p>
+                                </div>
+                                <div class="custom-select-wrapper full-width">
+                                    <select id="setting-player-source"></select>
+                                </div>
+                            </div>
+                            <div class="setting-item column">
+                                <div class="setting-text">
+                                    <span class="setting-label">Use One Source Only</span>
+                                    <p class="setting-description">Choose one provider exclusively, or use automatic source selection with CNO tried first.</p>
+                                </div>
+                                <div class="custom-select-wrapper full-width">
+                                    <select id="setting-source-only-select">
+                                        <option value="">Automatic (CNO first)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-advanced" class="settings-view">
+                        <div class="settings-section-heading">
+                            <h3>Advanced</h3>
+                            <p>Regional availability, local cache maintenance, and data portability.</p>
+                        </div>
+                        <div class="settings-group">
+                            <div class="setting-item column">
+                                <div class="setting-text">
+                                    <span class="setting-label">Streaming Region</span>
+                                    <p class="setting-description">Adjust content availability data for your
+                                        location.
+                                    </p>
+                                </div>
+                                <div class="custom-select-wrapper full-width">
+                                    <select id="setting-region-select">
+                                        <option value="US">United States</option>
+                                        <option value="GB">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="BR">Brazil</option>
+                                        <option value="IN">India</option>
+                                        <option value="JP">Japan</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-action-row">
+                            <button type="button" class="settings-action-pill" id="setting-export-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Export Data</span>
+                            </button>
+                            <button type="button" class="settings-action-pill destructive" id="setting-clear-cache-btn">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Clear Cache</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="details-overlay">
+        <div class="details-overlay-backdrop"></div>
+        <div class="details-overlay-pane">
+            <div class="details-overlay-pane-bg" id="details-overlay-pane-bg"></div>
+            <div class="drag-handle"></div>
+            <h2 id="details-title" class="overlay-title">Details</h2>
+
+            <button class="details-overlay-back hidden" id="details-overlay-back" aria-label="Back" data-tooltip="Back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <div id="dmca-notice-container" class="dmca-notice hidden">
+                <span class="dmca-notice-label">NOTICE</span>
+                <h2 class="dmca-notice-title">Content blocked</h2>
+                <p class="dmca-notice-description">
+                    This content has been removed and is unavailable on this service.
+                </p>
+                <a href="/" class="cta-button dmca-notice-button">
+                    View Original Title & Description
+                </a>
+            </div>
+
+            <div class="details-overlay-scroll-container" data-lenis-prevent>
+                <div id="media-details-view">
+                    <div class="details-overlay-header-wrapper">
+                        <div class="details-overlay-background"></div>
+
+                        <div class="details-overlay-header-content">
+                            <div id="details-overlay-title-container"></div>
+
+                            <div class="overlay-content-wrapper">
+                                <div id="overlay-tagline" class="hidden"></div>
+
+                                <div class="meta-info-overlay">
+                                    <span id="overlay-rating">N/A</span>
+                                    <span id="overlay-runtime" class="hidden">N/A</span>
+                                    <span id="overlay-year">N/A</span>
+                                    <span id="overlay-rating-badge" class="badge"></span>
+                                </div>
+                            </div>
+
+                            <div class="details-overlay-actions">
+                                <button class="cta-button" id="overlay-play-btn" data-tooltip="Play">
+                                    Play
+                                </button>
+                                <div class="overlay-more-menu-wrap">
+                                    <button id="overlay-more-actions-btn" type="button"
+                                        class="action-icon-btn overlay-more-actions-btn" aria-label="More options"
+                                        aria-expanded="false" data-tooltip="More">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                    <div class="icon-actions overlay-more-dropdown" role="menu">
+                                        <button id="overlay-favorite-btn" type="button" class="more-menu-item"
+                                            role="menuitem">
+                                            <i class="far fa-heart"></i>
+                                            <span class="more-menu-label">Like</span>
+                                        </button>
+                                        <button id="overlay-watch-later-btn" type="button" class="more-menu-item"
+                                            role="menuitem">
+                                            <i class="far fa-bookmark"></i>
+                                            <span class="more-menu-label">Watch Later</span>
+                                        </button>
+                                        <div class="more-menu-divider" role="separator"></div>
+                                        <button id="overlay-trailer-toggle-btn" type="button" class="more-menu-item"
+                                            role="menuitem">
+                                            <i class="fas fa-video"></i>
+                                            <span class="more-menu-label">Trailer</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-overlay-body-content">
+                    <div id="overlay-person-facts" class="person-facts-row hidden"></div>
+                    <p id="details-overlay-overview"></p>
+                    <div id="mobile-source-container"></div>
+
+                    <div id="overlay-episodes-section" class="details-overlay-episodes-section hidden">
+                        <div class="season-select-ui-wrapper">
+                            <span class="season-select-episodes-text">Episodes</span>
+                            <button type="button" id="season-select-button" class="season-select-button">
+                                <span id="season-select-text">Season</span>
+                                <svg class="season-dropdown-arrow" stroke="currentColor" fill="currentColor"
+                                    stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <select aria-label="Season Select" class="season-dropdown"
+                                id="overlay-season-select"></select>
+                        </div>
+                        <div class="episode-grid" id="overlay-episodes-grid"></div>
+                    </div>
+
+                    <div id="overlay-trailers-section" class="details-overlay-section hidden"></div>
+                    <div id="overlay-related-section" class="details-overlay-section hidden"></div>
+                    <div id="overlay-cast-section" class="details-overlay-cast-section">
+                        <h2>Cast</h2>
+                        <div id="overlay-cast-grid" class="cast-grid-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/ogl/dist/ogl.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="/src/services/supabase-client.js" defer></script>
+    <script src="/src/services/auth.js?v=20261218-1503" defer></script>
+    <script src="/src/js/state/globals.js" defer></script>
+    <script src="/src/js/app/haptics.js" defer></script>
+    <script src="/src/js/app/bootstrap.js" defer></script>
+    <script src="/src/js/app/banners-mobile.js?v=20261218-1320" defer></script>
+    <script src="/src/js/app/runtime-config.js" defer></script>
+    <script src="/src/js/app/tmdb-config.js" defer></script>
+    <script src="/src/js/app/overlay-manager.js" defer></script>
+    <script src="/src/js/app/dom-sources.js" defer></script>
+    <script src="/src/js/app/utils-overlay-header.js" defer></script>
+    <script src="/src/js/app/details-overlay.js" defer></script>
+    <script src="/src/js/app/user-rows.js" defer></script>
+    <script src="/src/js/app/home-content.js?v=20261218-1503" defer></script>
+    <script src="/src/js/app/routing-viewall.js" defer></script>
+    <script src="/src/js/app/search-hero.js?v=20261218-1320" defer></script>
+    <script src="/src/js/app/theme-settings.js" defer></script>
+    <script src="/src/js/app/settings-controller.js?v=20261218-1320" defer></script>
+    <script src="/src/js/app/event-listeners.js" defer></script>
+    <script src="/src/js/app/carousel-overlay-episodes.js" defer></script>
+    <script src="/src/js/app/router-app.js?v=20261218-1320" defer></script>
+    <script src="/src/js/app/notifications-pwa-ui.js?v=20261218-1503" defer></script>
+    <script src="/src/js/app/maintenance-banner.js" defer></script>
+</body>
+
+</html>

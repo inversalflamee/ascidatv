@@ -1,0 +1,20 @@
+{
+    "name": "ascida-site",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "unified-server.js",
+    "engines": {
+        "node": "22.x"
+    },
+    "scripts": {
+        "start": "node unified-server.js",
+        "dev": "node unified-server.js",
+        "deploy": "node unified-server.js"
+    },
+    "dependencies": {
+        "@vyla-entertainment/sdk": "^1.31.0",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2"
+    }
+}

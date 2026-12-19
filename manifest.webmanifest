@@ -1,0 +1,95 @@
+{
+  "name": "Ascida - Stream Movies & TV Shows",
+  "short_name": "Ascida",
+  "description": "Your ultimate streaming platform for movies and TV shows. Discover trending content, 4K releases, and personalized recommendations all in one place.",
+  "start_url": "/",
+  "scope": "/",
+  "display_override": [
+    "standalone"
+  ],
+  "display": "standalone",
+  "background_color": "transparent",
+  "theme_color": "transparent",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "categories": [
+    "entertainment",
+    "video",
+    "streaming"
+  ],
+  "screenshots": [],
+  "icons": [
+    {
+      "src": "/assets/images/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Search",
+      "short_name": "Search",
+      "description": "Search for movies and TV shows",
+      "url": "/?action=search",
+      "icons": [
+        {
+          "src": "/assets/images/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "short_name": "Movies",
+      "description": "Browse movies",
+      "url": "/?tab=movies",
+      "icons": [
+        {
+          "src": "/assets/images/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "TV Shows",
+      "short_name": "TV Shows",
+      "description": "Browse TV shows",
+      "url": "/?tab=tv-shows",
+      "icons": [
+        {
+          "src": "/assets/images/favicon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
