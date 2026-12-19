@@ -62,6 +62,7 @@ Node server, package manifest, or Node dependencies. TMDB metadata and search ar
 so the TMDB API key in `static/src/js/app/runtime-config.js` is public.
 
 `player/` is the Node.js player service. From the repository root, `npm start` runs `unified-server.js`, serving both
-the `static/` frontend and player APIs from one Node.js server and one origin. The homepage is `/`; movie playback
+the `static/` frontend and player APIs from one Node.js server on `http://localhost:4892`. It binds to loopback only
+and is not reachable from other devices on the network. The homepage is `/`; movie playback
 uses `/?id={id}`, and TV playback uses `/?id={id}&season={season}&episode={episode}`. CNO-only playback adds
 `cnoOnly=1`.

@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.disable("x-powered-by");
-const port = process.env.PORT || 4892;
+const port = 4892;
 
 const defaultAllowedOrigins = [
     "https://vyla.cc",
@@ -387,8 +387,8 @@ app.get("*", (req, res) => {
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirectRun) {
-    app.listen(port, '0.0.0.0', () => {
-        console.log(`Ascida frontend running on port ${port}`);
+    app.listen(port, '127.0.0.1', () => {
+        console.log(`Ascida frontend running locally at http://localhost:${port}`);
     });
 }
 
